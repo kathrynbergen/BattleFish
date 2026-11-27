@@ -15,7 +15,7 @@ MonoBehaviour:
   characterName: Snake
   damage: 5
   health: 14
-  type: 0
+  type: 0200000003000000
   prefab: {fileID: 1672403086823244274, guid: cd8dfe809779bec488bcde10432774b3, type: 3}
   characterSprite: {fileID: 170971407, guid: 5f626d02499906643a696a859ba97677, type: 3}
   price: 600

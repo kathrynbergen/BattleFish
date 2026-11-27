@@ -40,8 +40,11 @@ public class CharacterAction : MonoBehaviour
             return 0;
         }
 
-        return (int)(myStats.Damage*CalculateTypeAdvantageMult(target));
+        return myStats.Damage;
+        //return (int)(myStats.Damage*CalculateTypeAdvantageMult(target));
     }
+    /*
+     // outdated method - was used for proof of concept for type advantages - keeping for now in case we want to use it
     protected float CalculateTypeAdvantageMult(CharacterStats target)
     {
         int count = Enum.GetNames(typeof(Type)).Length;
@@ -66,5 +69,6 @@ public class CharacterAction : MonoBehaviour
 
         return 1; // no effect
     }
+    */
 
 }

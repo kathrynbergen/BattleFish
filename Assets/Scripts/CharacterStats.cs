@@ -7,7 +7,7 @@ public class CharacterStats : MonoBehaviour
     public string characterName;
     public int Damage { get; private set; }
     public int Health;
-    public Type Type;
+    public Type[] Types;
     private DamageTakenDisplay m_damageTakenDisplay;
 
     // sets initial values based on their data
@@ -17,7 +17,7 @@ public class CharacterStats : MonoBehaviour
         characterName = data.characterName;
         Damage = data.damage;
         Health = data.health;
-        Type = data.type;
+        Types = data.type;
         m_damageTakenDisplay = GetComponentInChildren<DamageTakenDisplay>(true);
     }
 
