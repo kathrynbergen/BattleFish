@@ -42,20 +42,21 @@ public class CombatManager : MonoBehaviour
         ClearCharacters(activeEnemyCharacters);
         InstantiatePlayerTeam(playerLineup);
         InstantiateEnemyTeam(enemyCharacters);
-        DetermineTypeBonuses(activePlayerCharacters);
-        DetermineTypeBonuses(activeEnemyCharacters);
+        int[] playerTypeCounts = DetermineTypeBonuses(activePlayerCharacters);
+        int[] enemyTypeCounts = DetermineTypeBonuses(activeEnemyCharacters);
         
         if (combatCanvas != null && combatUI == null) combatUI = combatCanvas.GetComponent<CombatUI>();
         if (combatUI != null)
         {
             combatUI.UpdateWaveUI(currentWave);
-            // update type bonus display for both enemies and players
+            combatUI.UpdateTypeEffectUI(playerTypeCounts, enemyTypeCounts);
         }
         else Debug.LogError("CombatManager could not find a CombatUI component under its combat canvas.", this);
     }
 
-    private void DetermineTypeBonuses(List<CharacterStats> team)
+    private int[] DetermineTypeBonuses(List<CharacterStats> team)
     {
+        int[] typeCounts = new int[System.Enum.GetValues(typeof(Type)).Length];
         foreach (Type type in System.Enum.GetValues(typeof(Type)))
         {
             int count = 0;
@@ -71,8 +72,10 @@ public class CombatManager : MonoBehaviour
                 }
             }
 
-            Debug.Log($"team {type}: {count}");
+            typeCounts[(int)type] = count;
         }
+
+        return typeCounts;
     }
 
     public void AddWaveCharacters(int wave)
