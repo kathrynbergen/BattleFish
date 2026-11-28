@@ -44,6 +44,8 @@ public class CombatManager : MonoBehaviour
         InstantiateEnemyTeam(enemyCharacters);
         int[] playerTypeCounts = DetermineTypeBonuses(activePlayerCharacters);
         int[] enemyTypeCounts = DetermineTypeBonuses(activeEnemyCharacters);
+        ApplyTeamTypeEffects(activePlayerCharacters, playerTypeCounts);
+        ApplyTeamTypeEffects(activeEnemyCharacters, enemyTypeCounts);
         
         if (combatCanvas != null && combatUI == null) combatUI = combatCanvas.GetComponent<CombatUI>();
         if (combatUI != null)
@@ -76,6 +78,14 @@ public class CombatManager : MonoBehaviour
         }
 
         return typeCounts;
+    }
+
+    private void ApplyTeamTypeEffects(List<CharacterStats> team, int[] typeCounts)
+    {
+        foreach (CharacterStats character in team)
+        {
+            if (character != null) character.ApplyTeamTypeEffects(typeCounts);
+        }
     }
 
     public void AddWaveCharacters(int wave)

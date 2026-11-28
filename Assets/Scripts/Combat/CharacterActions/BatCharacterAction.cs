@@ -17,7 +17,7 @@ public class BatCharacterAction : CharacterAction
     {
         // Bat attacks first and second character - splits his damage between the two
         
-        //special cases - 0 or 1 targets available
+        //special cases - 0 or 1 target available
         if (targetableCharacters.Count == 0) return new List<CharacterStats>();
         if (targetableCharacters.Count == 1) return new List<CharacterStats> { targetableCharacters[0] };
         

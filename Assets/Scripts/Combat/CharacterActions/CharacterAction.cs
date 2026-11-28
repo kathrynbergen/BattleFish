@@ -18,7 +18,11 @@ public class CharacterAction : MonoBehaviour
 
     protected void DealDamage(CharacterStats target, int damageAmount)
     {
-        target.TakeDamage(damageAmount);
+        if (target == null) return;
+
+        int damage = damageAmount + myStats.GetLowHealthDamageBonus(); // if <=50% HP and effect is active, adds bonus dmg
+        if (myStats.HasLandCriticalHit()) damage *= 2; // if team effect is active and chance hits, critical hit
+        target.TakeDamage(damage);
     }
 
     protected int CalculateDamage(CharacterStats target)
