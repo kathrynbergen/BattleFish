@@ -176,6 +176,7 @@ public class CombatManager : MonoBehaviour
     public void StartCombatSequence()
     {
         if (combatTurnTimer != null) return;
+        if (ShopInventory.Instance != null) ShopInventory.Instance.SetCombatInProgress(true);
         combatTurnTimer = StartCoroutine(CombatCycleTimer());
     }
 
@@ -205,6 +206,8 @@ public class CombatManager : MonoBehaviour
         yield return new WaitForSeconds(1f); // wait for 1 second before ending the round so players can see outcome
         bool playerWon = activePlayerCharacters.Count > 0 && activeEnemyCharacters.Count == 0; // check if player won
         combatTurnTimer = null;
+        if (ShopInventory.Instance != null)
+            ShopInventory.Instance.SetCombatInProgress(false);
         if (GameManager.Instance != null)
         {
             GameManager.Instance.EndCombat(playerWon);
