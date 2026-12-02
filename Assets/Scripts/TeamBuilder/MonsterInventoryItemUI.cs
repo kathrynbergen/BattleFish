@@ -51,8 +51,8 @@ public class MonsterInventoryItemUI : MonoBehaviour
         if (background != null)
         {
             background.color = selected
-                ? new Color(1f, 0.85f, 0.55f)
-                : Color.white;
+                ? new Color(1f, 0.55f, 1f) // 1, .85, .55
+                : Color.yellow;
         }
     }
 }

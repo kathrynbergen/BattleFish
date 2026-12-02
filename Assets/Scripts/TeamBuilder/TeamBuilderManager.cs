@@ -19,6 +19,11 @@ public class TeamBuilderManager : MonoBehaviour
     public TMP_Text healthText;
     public TMP_Text descriptionText;
     public TMP_Text messageText;
+    
+    [Header("Monster Stats Panel")]
+    public GameObject monsterInfoPanel;
+    public TMP_Text typeText;
+
 
     private int m_selectedIndex = -1;
 
@@ -76,13 +81,18 @@ public class TeamBuilderManager : MonoBehaviour
         ClearMonsterInfo();
         RefreshSlots();
 
+        // hides stats panel until a monster is selected
+        if (monsterInfoPanel != null)
+        {
+            monsterInfoPanel.SetActive(false);
+        }
+
         Debug.Log("Loaded " + monsters.Count + " owned monsters.");
     }
 
     public void SelectMonster(int inventoryIndex)
     {
-        List<CharacterData> monsters =
-            ShopInventory.Instance.OwnedMonsters;
+        List<CharacterData> monsters = ShopInventory.Instance.OwnedMonsters;
 
         if (inventoryIndex < 0 ||
             inventoryIndex >= monsters.Count)
@@ -92,7 +102,8 @@ public class TeamBuilderManager : MonoBehaviour
 
         if (monster == null)
             return;
-
+        
+        UpdateMonsterInfo(monster);
         m_selectedIndex = inventoryIndex;
 
         if (nameText != null)
@@ -135,16 +146,14 @@ public class TeamBuilderManager : MonoBehaviour
         // Prevent using the same purchased copy twice
         for (int i = 0; i < m_teamIndices.Length; i++)
         {
-            if (i != slotIndex &&
-                m_teamIndices[i] == m_selectedIndex)
+            if (i != slotIndex && m_teamIndices[i] == m_selectedIndex)
             {
                 ShowMessage("This monster is already on your team!");
                 return;
             }
         }
 
-        List<CharacterData> monsters =
-            ShopInventory.Instance.OwnedMonsters;
+        List<CharacterData> monsters = ShopInventory.Instance.OwnedMonsters;
 
         if (m_selectedIndex >= monsters.Count)
             return;
@@ -226,4 +235,45 @@ public class TeamBuilderManager : MonoBehaviour
 
         Debug.Log(message);
     }
+    
+    
+    public void UpdateMonsterInfo(CharacterData monster)
+    {
+        if (monster == null)
+            return;
+
+        // Show the information panel
+        if (monsterInfoPanel != null)
+            monsterInfoPanel.SetActive(true);
+
+        // Display monster name
+        if (nameText != null)
+            nameText.text = monster.characterName;
+
+        // Display health
+        if (healthText != null)
+            healthText.text = monster.health.ToString();
+
+        // Display damage
+        if (damageText != null)
+            damageText.text = monster.damage.ToString();
+
+        // Display types
+        if (typeText != null)
+        {
+            if (monster.type != null && monster.type.Length > 0)
+            {
+                typeText.text = string.Join(", ", monster.type);
+            }
+            else
+            {
+                typeText.text = "None";
+            }
+        }
+
+        // Display description, if you're using it
+        if (descriptionText != null)
+            descriptionText.text = monster.description;
+    }
+
 }
