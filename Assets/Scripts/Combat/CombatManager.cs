@@ -219,6 +219,13 @@ public class CombatManager : MonoBehaviour
     {
         if (activeCharacter == null) return;
 
+        if (activeCharacter.LoseNextTurn)
+        {
+            activeCharacter.LoseNextTurn = false;
+            print(activeCharacter.characterName + " lost this turn");
+            return;
+        }
+
         CharacterAction activeCharacterAction = activeCharacter.GetComponent<CharacterAction>();
         if (activeCharacterAction == null) return;
 
