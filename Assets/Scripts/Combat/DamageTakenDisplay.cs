@@ -4,15 +4,15 @@ using UnityEngine;
 
 public class DamageTakenDisplay : MonoBehaviour
 {
-    [SerializeField] private float animationDuration = 0.6f;
-    [SerializeField] private float riseDistance = 50f;
+    private float animationDuration = 0.9f;
+    private float riseDistance = 60f;
 
     private TMP_Text text;
     private RectTransform rectTransform;
     private Vector2 startPosition;
     private Color startColor;
     private Coroutine damageAnimation;
-    private int displayedDamage;
+    private string displayedDamageText;
 
     private void Awake()
     {
@@ -36,14 +36,15 @@ public class DamageTakenDisplay : MonoBehaviour
 
     public void ShowDamage(int amount)
     {
+        string damageText = "-" + amount;
         if (damageAnimation != null)
         {
             StopCoroutine(damageAnimation);
-            displayedDamage += amount;
+            displayedDamageText += "\n" + damageText;
         }
         else
         {
-            displayedDamage = amount;
+            displayedDamageText = damageText;
         }
 
         damageAnimation = StartCoroutine(AnimateDamage());
@@ -51,7 +52,7 @@ public class DamageTakenDisplay : MonoBehaviour
 
     private IEnumerator AnimateDamage()
     {
-        text.text = "-" + displayedDamage;
+        text.text = displayedDamageText;
         rectTransform.anchoredPosition = startPosition;
         SetAlpha(1f);
 

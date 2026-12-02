@@ -16,7 +16,7 @@ public class CombatManager : MonoBehaviour
 
     // holds actual character spawned prefab instances
     private List<CharacterStats> activePlayerCharacters = new List<CharacterStats>();
-    private List<CharacterStats> activeEnemyCharacters = new List<CharacterStats>();
+    public List<CharacterStats> activeEnemyCharacters = new List<CharacterStats>();
 
     private float centerOffset = 2f;
     private float characterSpacing = 2f;

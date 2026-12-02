@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Meteor
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Meteor
-  damage: 30
   abilitySprite: {fileID: 21300000, guid: a396a6bd94b084cdaaffc64862e39f44, type: 3}
-  price: 300
-  description: Rains meteors down from the sky !
+  price: 600
+  description: Rains meteors down from the sky! -5 dmg to first 3 enemies in the
+    lineup.

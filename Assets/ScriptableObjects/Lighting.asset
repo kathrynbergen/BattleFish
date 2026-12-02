@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Lighting
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Lighting
-  damage: 30
   abilitySprite: {fileID: 21300000, guid: 7f576dd81d82a4fe78a4510194157ddc, type: 3}
-  price: 300
-  description: LIGHTING !!
+  price: 700
+  description: "Piercing lightning! -50% of first enemy\u2019s max health (Not usable
+    on bosses)."

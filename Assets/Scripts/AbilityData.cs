@@ -6,7 +6,6 @@ public class AbilityData : ScriptableObject
 {
     [Header("Ability Information")]
     public string abilityName;
-    public int damage;
 
     [Header("Shop Information")]
     [FormerlySerializedAs("characterSprite")]
