@@ -143,7 +143,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &38205994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -981,6 +981,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemUI
   characterData: {fileID: 0}
   abilityData: {fileID: 0}
+  hoverScale: 1.2
+  hoverSpeed: 10
+  hoverColor: {r: 1, g: 0.85, b: 0.5, a: 1}
 --- !u!114 &135457423
 MonoBehaviour:
   m_ObjectHideFlags: 0
