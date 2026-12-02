@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7efefd0b017512d4d9d7a4827b64bd25, type: 3}
+  m_Name: Ghost
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  characterName: Snake
+  damage: 5
+  health: 9
+  isBoss: 0
+  type: 0200000003000000
+  prefab: {fileID: 1672403086823244274, guid: cd8dfe809779bec488bcde10432774b3, type: 3}
+  characterSprite: {fileID: 170971407, guid: 5f626d02499906643a696a859ba97677, type: 3}
+  price: 500
+  description: A sneaky creature that moves quickly. 75% damage to the first enemy,
+    25% damage to a random enemy.

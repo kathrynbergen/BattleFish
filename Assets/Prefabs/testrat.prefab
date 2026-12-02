@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 1672403086823244274}
   - component: {fileID: 4791649774766621194}
   - component: {fileID: 8493506667625590627}
-  - component: {fileID: 2805426485889888905}
   m_Layer: 0
   m_Name: testrat
   m_TagString: Untagged
@@ -109,9 +108,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStats
   data: {fileID: 11400000, guid: be213b70e8cd2ea42a7fd052510156fb, type: 2}
+  LoseNextTurn: 0
   characterName: 
+  Damage: 0
   Health: 0
-  Type: 0
+  MaxHealth: 0
+  Types: 
 --- !u!95 &4791649774766621194
 Animator:
   serializedVersion: 7
@@ -135,18 +137,6 @@ Animator:
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &8493506667625590627
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5606020133750628497}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2aa4b6e9cb884f443b8668c44f9f8432, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RatCharacterAction
---- !u!114 &2805426485889888905
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
