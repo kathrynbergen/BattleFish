@@ -71,6 +71,27 @@ public class GameManager : MonoBehaviour
     
     public void StartCombat() // starts from teambuilderCanvas now
     {
+        
+        if (teamBuilderManager != null)
+        {
+            bool hasMonster = false;
+
+            foreach (CharacterData monster in teamBuilderManager.teamSlots)
+            {
+                if (monster != null)
+                {
+                    hasMonster = true;
+                    break;
+                }
+            }
+
+            if (!hasMonster)
+            {
+                Debug.Log("You need at least one monster to start battle!");
+                return;
+            }
+        }
+
         print("start combat");
         // turn off teambuilder
         teamBuilderCanvas.enabled = false;

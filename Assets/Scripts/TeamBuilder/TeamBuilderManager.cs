@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class TeamBuilderManager : MonoBehaviour
 {
@@ -24,14 +25,15 @@ public class TeamBuilderManager : MonoBehaviour
     public GameObject monsterInfoPanel;
     public TMP_Text typeText;
 
+    [Header("Start Battle")] 
+    public Button startBattleButton;
 
     private int m_selectedIndex = -1;
 
     // Stores which purchased copy belongs to each team slot
     private int[] m_teamIndices = { -1, -1, -1, -1, -1 };
 
-    private List<MonsterInventoryItemUI> m_inventoryItems =
-        new List<MonsterInventoryItemUI>();
+    private List<MonsterInventoryItemUI> m_inventoryItems = new List<MonsterInventoryItemUI>();
 
     public void LoadOwnedMonsters()
     {
@@ -171,6 +173,7 @@ public class TeamBuilderManager : MonoBehaviour
         // Update pedestals and inventory
         RefreshSlots();
         RefreshInventoryVisibility();
+        UpdateStartBattleButton();
     }
 
 
@@ -184,6 +187,7 @@ public class TeamBuilderManager : MonoBehaviour
 
         RefreshSlots();
         RefreshInventoryVisibility();
+        UpdateStartBattleButton();
     }
 
     public void ClearTeam()
@@ -198,6 +202,7 @@ public class TeamBuilderManager : MonoBehaviour
         
         RefreshSlots();
         RefreshInventoryVisibility();
+        UpdateStartBattleButton();
         ShowMessage("Team cleared!");
     }
 
@@ -323,6 +328,25 @@ public class TeamBuilderManager : MonoBehaviour
         else if (teamSlots[slotIndex] != null)
         {
             RemoveMonster(slotIndex);
+        }
+    }
+
+    public void UpdateStartBattleButton()
+    {
+        bool hasMonster = false;
+
+        for (int i = 0; i < teamSlots.Length; i++)
+        {
+            if (teamSlots[i] != null)
+            {
+                hasMonster = true;
+                break;
+            }
+        }
+
+        if (startBattleButton != null)
+        {
+            startBattleButton.interactable = hasMonster;
         }
     }
 
