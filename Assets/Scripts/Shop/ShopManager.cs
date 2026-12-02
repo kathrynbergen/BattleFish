@@ -16,6 +16,10 @@ public class ShopManager : MonoBehaviour
     private CharacterData m_selectedMonster;
     private AbilityData m_selectedAbility;
 
+    [Header("Purchase Sound")] 
+    [SerializeField] private AudioSource purchaseAudioSource;
+    [SerializeField] private AudioClip coinSound;
+
     void Start()
     {
         purchaseButton.onClick.AddListener(PurchaseSelectedItem);
@@ -76,8 +80,12 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
+        if (purchaseAudioSource != null && coinSound != null)
+        {
+            purchaseAudioSource.pitch = Random.Range(0.95f, 1.1f);
+            purchaseAudioSource.PlayOneShot(coinSound);
+        }
         ShopInventory.Instance.AddMonster(m_selectedMonster);
-
         messageText.text = "Purchased " + m_selectedMonster.characterName + "!";
 
         UpdateCoins();
