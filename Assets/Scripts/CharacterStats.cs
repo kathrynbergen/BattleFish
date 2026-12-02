@@ -4,6 +4,7 @@ public class CharacterStats : MonoBehaviour
 {
     public CharacterData data;
 
+    public bool LoseNextTurn;
     public string characterName;
     public int Damage;
     public int Health;
@@ -17,6 +18,7 @@ public class CharacterStats : MonoBehaviour
     // sets initial values based on their data
     public void Initialize(CharacterData characterData)
     {
+        LoseNextTurn = false;
         data = characterData;
         characterName = data.characterName;
         Damage = data.damage;

@@ -5,7 +5,7 @@ public class AbilityStats : MonoBehaviour
     public AbilityData data;
 
     public string abilityName;
-    public int Damage { get; private set; }
+    public int Damage;
 
     // Sets initial values based on the ability's data
     public void Initialize(AbilityData abilityData)
@@ -18,6 +18,5 @@ public class AbilityStats : MonoBehaviour
 
         data = abilityData;
         abilityName = data.abilityName;
-        Damage = data.damage;
     }
 }

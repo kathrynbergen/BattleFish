@@ -5,6 +5,8 @@ using UnityEngine;
 public class ShopInventory : MonoBehaviour
 {
     public static ShopInventory Instance { get; private set; }
+    private static int selectedLevel = 1;
+    private bool combatInProgress;
 
     [Header("Player Coins")]
     [SerializeField] private int startingCoins = 1000;
@@ -12,7 +14,7 @@ public class ShopInventory : MonoBehaviour
     public int Coins { get; private set; }
 
     [Header("Current Level")]
-    [SerializeField] private int currentLevel = 2;
+    [SerializeField] private int currentLevel = 1;
 
     public int CurrentLevel => currentLevel;
 
@@ -31,6 +33,7 @@ public class ShopInventory : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
             Coins = startingCoins;
+            currentLevel = selectedLevel;
         }
         else
         {
@@ -77,20 +80,44 @@ public class ShopInventory : MonoBehaviour
 
     public void SetLevel(int level)
     {
-        currentLevel = level;
+        selectedLevel = Mathf.Max(1, level);
+        currentLevel = selectedLevel;
+    }
+
+    public static void SetSelectedLevel(int level)
+    {
+        selectedLevel = Mathf.Max(1, level);
+        if (Instance != null)
+            Instance.currentLevel = selectedLevel;
     }
 
     public bool TryUseAbility(AbilityData ability)
     {
-        if (!AbilitiesUnlocked() || ability == null)
+        if (!combatInProgress || !AbilitiesUnlocked() || ability == null)
             return false;
 
         return OwnedAbilities.Remove(ability);
     }
 
+    // Counts # of spells in inventory - # of counts = # of charges available
+    public int GetAbilityCount(AbilityData ability)
+    {
+        if (ability == null)
+            return 0;
+
+        int count = 0;
+        foreach (AbilityData ownedAbility in OwnedAbilities)
+        {
+            if (ownedAbility == ability)
+                count++;
+        }
+
+        return count;
+    }
+
     public bool TryUseAbility(string abilityName)
     {
-        if (!AbilitiesUnlocked())
+        if (!combatInProgress || !AbilitiesUnlocked())
             return false;
 
         for (int i = 0; i < OwnedAbilities.Count; i++)
@@ -104,5 +131,10 @@ public class ShopInventory : MonoBehaviour
         }
 
         return false;
+    }
+
+    public void SetCombatInProgress(bool inProgress)
+    {
+        combatInProgress = inProgress;
     }
 }
