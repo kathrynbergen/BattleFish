@@ -30,7 +30,7 @@ public class TeamSlotUI : MonoBehaviour
         if (m_manager == null)
             return;
 
-        m_manager.AssignMonster(slotIndex);
+        m_manager.ClickSlot(slotIndex); //AssignMonster
     }
 
     public void UpdateSlot()

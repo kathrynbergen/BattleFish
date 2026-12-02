@@ -80,6 +80,7 @@ public class TeamBuilderManager : MonoBehaviour
 
         ClearMonsterInfo();
         RefreshSlots();
+        RefreshInventoryVisibility();
 
         // hides stats panel until a monster is selected
         if (monsterInfoPanel != null)
@@ -132,38 +133,46 @@ public class TeamBuilderManager : MonoBehaviour
         Debug.Log("Selected: " + monster.characterName);
     }
 
+    
     public void AssignMonster(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= teamSlots.Length)
             return;
 
         if (m_selectedIndex == -1)
-        {
-            ShowMessage("Select a monster first!");
             return;
-        }
 
-        // Prevent using the same purchased copy twice
+        if (ShopInventory.Instance == null)
+            return;
+
+        // Make sure the monster isn't already assigned elsewhere
         for (int i = 0; i < m_teamIndices.Length; i++)
         {
-            if (i != slotIndex && m_teamIndices[i] == m_selectedIndex)
+            if (i != slotIndex &&
+                m_teamIndices[i] == m_selectedIndex)
             {
-                ShowMessage("This monster is already on your team!");
                 return;
             }
         }
 
-        List<CharacterData> monsters = ShopInventory.Instance.OwnedMonsters;
+        List<CharacterData> monsters =
+            ShopInventory.Instance.OwnedMonsters;
 
         if (m_selectedIndex >= monsters.Count)
             return;
 
+        // Place monster on the pedestal
         m_teamIndices[slotIndex] = m_selectedIndex;
         teamSlots[slotIndex] = monsters[m_selectedIndex];
 
-        ShowMessage("Monster added to team!");
+        // Reset selection
+        m_selectedIndex = -1;
+
+        // Update pedestals and inventory
         RefreshSlots();
+        RefreshInventoryVisibility();
     }
+
 
     public void RemoveMonster(int slotIndex)
     {
@@ -174,6 +183,7 @@ public class TeamBuilderManager : MonoBehaviour
         m_teamIndices[slotIndex] = -1;
 
         RefreshSlots();
+        RefreshInventoryVisibility();
     }
 
     public void ClearTeam()
@@ -184,7 +194,10 @@ public class TeamBuilderManager : MonoBehaviour
             m_teamIndices[i] = -1;
         }
 
+        m_selectedIndex = -1;
+        
         RefreshSlots();
+        RefreshInventoryVisibility();
         ShowMessage("Team cleared!");
     }
 
@@ -274,6 +287,43 @@ public class TeamBuilderManager : MonoBehaviour
         // Display description, if you're using it
         if (descriptionText != null)
             descriptionText.text = monster.description;
+    }
+
+    
+    public void RefreshInventoryVisibility()
+    {
+        foreach (MonsterInventoryItemUI item in m_inventoryItems)
+        {
+            if (item == null)
+                continue;
+
+            bool isAssigned = false;
+
+            for (int i = 0; i < m_teamIndices.Length; i++)
+            {
+                if (m_teamIndices[i] == item.InventoryIndex)
+                {
+                    isAssigned = true;
+                    break;
+                }
+            }
+
+            item.gameObject.SetActive(!isAssigned);
+        }
+    }
+
+    public void ClickSlot(int slotIndex)
+    {
+        if (slotIndex < 0 || slotIndex >= teamSlots.Length)
+            return;
+        if (m_selectedIndex != -1)
+        {
+            AssignMonster(slotIndex);
+        } 
+        else if (teamSlots[slotIndex] != null)
+        {
+            RemoveMonster(slotIndex);
+        }
     }
 
 }
