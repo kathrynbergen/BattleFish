@@ -61,10 +61,14 @@ public class ShopInventory : MonoBehaviour
             Coins += amount;
     }
 
+    public void ResetCoins()
+    {
+        Coins = startingCoins;
+    }
+
     public void AddMonster(CharacterData monster)
     {
-        if (monster != null)
-            OwnedMonsters.Add(monster);
+        if (monster != null) OwnedMonsters.Add(monster);
     }
 
     public void AddAbility(AbilityData ability)
@@ -78,17 +82,10 @@ public class ShopInventory : MonoBehaviour
         return currentLevel >= 2;
     }
 
-    public void SetLevel(int level)
-    {
-        selectedLevel = Mathf.Max(1, level);
-        currentLevel = selectedLevel;
-    }
-
     public static void SetSelectedLevel(int level)
     {
         selectedLevel = Mathf.Max(1, level);
-        if (Instance != null)
-            Instance.currentLevel = selectedLevel;
+        if (Instance != null) Instance.currentLevel = selectedLevel;
     }
 
     public bool TryUseAbility(AbilityData ability)
@@ -99,17 +96,16 @@ public class ShopInventory : MonoBehaviour
         return OwnedAbilities.Remove(ability);
     }
 
-    // Counts # of spells in inventory - # of counts = # of charges available
+    // counts # of spells in inventory - # of counts = # of charges available
     public int GetAbilityCount(AbilityData ability)
     {
-        if (ability == null)
-            return 0;
+        if (ability == null) return 0;
 
+        // count how many charges of that ability are in the inventory
         int count = 0;
         foreach (AbilityData ownedAbility in OwnedAbilities)
         {
-            if (ownedAbility == ability)
-                count++;
+            if (ownedAbility == ability) count++;
         }
 
         return count;

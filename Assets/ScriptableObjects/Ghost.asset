@@ -19,6 +19,6 @@ MonoBehaviour:
   type: 0000000003000000
   prefab: {fileID: 1672403086823244274, guid: a7ad55f7c180e60408c7e653713c995b, type: 3}
   characterSprite: {fileID: 2028469231, guid: 9550afc512b8c2049a096f3aff252243, type: 3}
-  price: 500
+  price: 550
   description: A sneaky creature that moves quickly. 75% damage to the first enemy,
     25% damage to a random enemy.

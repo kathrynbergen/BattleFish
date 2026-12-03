@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStats
   data: {fileID: 11400000, guid: 236de040dce49194c91408674b3e8ff3, type: 2}
+  sprite: {fileID: 62672384847130833}
   LoseNextTurn: 0
   characterName: TestEnemy1
   Damage: 0

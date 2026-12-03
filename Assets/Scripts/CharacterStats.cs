@@ -1,8 +1,11 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CharacterStats : MonoBehaviour
 {
     public CharacterData data;
+    [SerializeField] private SpriteRenderer sprite;
 
     public bool LoseNextTurn;
     public string characterName;
@@ -14,6 +17,8 @@ public class CharacterStats : MonoBehaviour
     private int flyingCount;
     private int landCount;
     private int smallCount;
+
+    private Coroutine flashingCoroutine;
 
     // sets initial values based on their data
     public void Initialize(CharacterData characterData)
@@ -87,5 +92,18 @@ public class CharacterStats : MonoBehaviour
 
         // update display
         if (damageTaken > 0 && damageTakenDisplay != null) damageTakenDisplay.ShowDamage(damageTaken);
+        
+        // flash red
+        if (flashingCoroutine != null) StopCoroutine(flashingCoroutine);
+        flashingCoroutine = StartCoroutine(FlashRedOnHit());
+    }
+
+    private IEnumerator FlashRedOnHit()
+    {
+        if (sprite == null) yield break;
+        
+        sprite.color = Color.red;
+        yield return new WaitForSeconds(0.15f);
+        sprite.color = Color.white;
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -113,10 +114,9 @@ public class GameManager : MonoBehaviour
     public void EndCombat(bool playerWon)
     {
         lastCombatWon = playerWon;
-        int coinsGained = 500 + combatManager.activePlayerCharacters.Count * 50;
+        int coinsGained = 500 + combatManager.activePlayerCharacters.Count * 50; // count live characters, player gains coins according to 500+50*remaining alive characters at end of round
         if (playerWon && ShopInventory.Instance != null)
         {
-            // count live characters, player gains coins according to 500+50*remaining alive characters at end of round
             ShopInventory.Instance.AddCoins(coinsGained);
         }
         if (combatCanvas != null) combatCanvas.enabled = false;
@@ -137,12 +137,14 @@ public class GameManager : MonoBehaviour
 
         if (!lastCombatWon)
         {
+            ResetGame();
             SceneManager.LoadScene("Menu");
             return;
         }
 
         if (currentWave >= 5)
         {
+            ResetGame();
             SceneManager.LoadScene("Menu");
             return;
         }
@@ -155,6 +157,14 @@ public class GameManager : MonoBehaviour
         
         if (shopCanvas != null) shopCanvas.enabled = true;
         if (shopManager != null) shopManager.UpdateCoins();
+    }
+
+    private void ResetGame()
+    {
+        // clear inventory
+        ShopInventory.Instance.OwnedAbilities = new List<AbilityData>();
+        ShopInventory.Instance.OwnedMonsters = new List<CharacterData>();
+        ShopInventory.Instance.ResetCoins(); // resets to starting coins
     }
 
     private void OnDestroy()
