@@ -15,7 +15,7 @@ public class CombatManager : MonoBehaviour
     private CharacterData enemyWave5Character;
 
     // holds actual character spawned prefab instances
-    private List<CharacterStats> activePlayerCharacters = new List<CharacterStats>();
+    public List<CharacterStats> activePlayerCharacters = new List<CharacterStats>();
     public List<CharacterStats> activeEnemyCharacters = new List<CharacterStats>();
     private int[] initialEnemyTypeCounts;
 

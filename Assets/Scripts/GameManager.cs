@@ -113,15 +113,17 @@ public class GameManager : MonoBehaviour
     public void EndCombat(bool playerWon)
     {
         lastCombatWon = playerWon;
+        int coinsGained = 500 + combatManager.activePlayerCharacters.Count * 50;
         if (playerWon && ShopInventory.Instance != null)
         {
-            ShopInventory.Instance.AddCoins(500);
+            // count live characters, player gains coins according to 500+50*remaining alive characters at end of round
+            ShopInventory.Instance.AddCoins(coinsGained);
         }
         if (combatCanvas != null) combatCanvas.enabled = false;
         if (combatResultCanvas != null) combatResultCanvas.enabled = true;
         if (combatResultUI != null)
         {
-            combatResultUI.ShowResult(playerWon, currentWave);
+            combatResultUI.ShowResult(playerWon, currentWave, coinsGained);
         }
         else
         {

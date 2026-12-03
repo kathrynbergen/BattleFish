@@ -777,6 +777,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlizzardSpell
   data: {fileID: 11400000, guid: d37dd472ffdf045728f96408b4f83d84, type: 2}
   combatManager: {fileID: 133877715}
+  spellImage: {fileID: 133386780}
 --- !u!114 &133386779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -901,6 +902,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatManager
   combatCanvas: {fileID: 154251256}
+  activePlayerCharacters: []
   activeEnemyCharacters: []
 --- !u!4 &133877716
 Transform:
@@ -1745,6 +1747,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightningSpell
   data: {fileID: 11400000, guid: 83078bcf5b7c24ecc968fe0b41fae08c, type: 2}
   combatManager: {fileID: 133877715}
+  spellImage: {fileID: 302230569}
 --- !u!114 &367662607 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6505594698235279455, guid: 7bc6944e656914a22989dae4ba14aaa5, type: 3}
@@ -1851,6 +1854,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1874731444}
   - {fileID: 1203804585}
   - {fileID: 1246132252}
   m_Father: {fileID: 0}
@@ -5002,7 +5006,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 50, y: 198}
+  m_AnchoredPosition: {x: 50, y: 329}
   m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1203804586
@@ -5025,7 +5029,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: You won wave X!
+  m_text: 'You won wave X!
+
+    You gained XXX coins.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8cef09aa29ff1c14dbd7daa55f3b65b8, type: 2}
   m_sharedMaterial: {fileID: 7879094869597537839, guid: 8cef09aa29ff1c14dbd7daa55f3b65b8, type: 2}
@@ -5091,7 +5097,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -260.90186, y: -60.247253, z: -237.22412, w: -154.62793}
+  m_margin: {x: -812.9427, y: -60.247253, z: -714.23035, w: -154.62793}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -7743,6 +7749,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1846739032}
   m_CullTransparentMesh: 1
+--- !u!1 &1874731443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1874731444}
+  - component: {fileID: 1874731446}
+  - component: {fileID: 1874731445}
+  m_Layer: 5
+  m_Name: ResultBackground-Panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1874731444
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874731443}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 371181973}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1874731445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874731443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.49019608}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1874731446
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874731443}
+  m_CullTransparentMesh: 1
 --- !u!1 &1896865231
 GameObject:
   m_ObjectHideFlags: 0
@@ -9276,6 +9357,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeteorSpell
   data: {fileID: 11400000, guid: dbd09ac22faff42fcb42ccd94f96e2d6, type: 2}
   combatManager: {fileID: 133877715}
+  spellImage: {fileID: 2140434216}
 --- !u!114 &2140434215
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -21,7 +21,7 @@ public class CombatResultUI : MonoBehaviour
         }
     }
 
-    public void ShowResult(bool playerWon, int wave)
+    public void ShowResult(bool playerWon, int wave, int coinsGained)
     {
         if (resultText == null)
         {
@@ -29,8 +29,13 @@ public class CombatResultUI : MonoBehaviour
             return;
         }
 
-        resultText.text = playerWon
-            ? (wave >= 5 ? "You win level 1!" : $"You won Wave {wave}!")
-            : $"You lost Wave {wave}.";
+        if (playerWon)
+        {
+            resultText.text = "You won Wave " + wave + "!\nYou gained " + coinsGained + " coins.";
+        }
+        else
+        {
+            resultText.text = "You lost Wave " + wave + ".\nGame over!";
+        }
     }
 }

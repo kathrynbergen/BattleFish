@@ -2,16 +2,38 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public abstract class SpellAction : MonoBehaviour
 {
     public AbilityData data;
     
     [SerializeField] protected CombatManager combatManager;
+    [SerializeField] private Image spellImage;
+
+    private Color availableTint = Color.white;
+    private Color unavailableTint = Color.gray;
     
     private GameObject visualRoot;
     private List<Animator> visualAnimators = new List<Animator>();
     private Coroutine visualCoroutine;
+
+    private void Update()
+    {
+        UpdateSpellTint();
+    }
+
+    // adds grey tint to image if the spell cant be used
+    private void UpdateSpellTint()
+    {
+        if (spellImage == null) return;
+
+        // available if there is at least 1 charge in inventory and can use the spell (ex. blizzard cant be used on boss)
+        bool available = data != null && ShopInventory.Instance != null && ShopInventory.Instance.GetAbilityCount(data) > 0 && CanActivateSpellEffect();
+
+        // if spell is available then color is available otherwise grey tint
+        spellImage.color = available ? availableTint : unavailableTint;
+    }
     
     // gets animator(s) for the spell
     private void Awake()
