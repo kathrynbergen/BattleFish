@@ -8,15 +8,16 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private Canvas combatCanvas;
     private List<CharacterData> enemyCharacters = new List<CharacterData>();
     
-    [SerializeField] private List<CharacterData> enemyWave1Characters = new List<CharacterData>();
-    [SerializeField] private List<CharacterData> enemyWave2Characters = new List<CharacterData>();
-    [SerializeField] private List<CharacterData> enemyWave3Characters = new List<CharacterData>();
-    [SerializeField] private List<CharacterData> enemyWave4Characters = new List<CharacterData>();
-    [SerializeField] private List<CharacterData> enemyWave5Characters = new List<CharacterData>();
+    private CharacterData enemyWave1Character;
+    private CharacterData enemyWave2Character;
+    private CharacterData enemyWave3Character;
+    private CharacterData enemyWave4Character;
+    private CharacterData enemyWave5Character;
 
     // holds actual character spawned prefab instances
     private List<CharacterStats> activePlayerCharacters = new List<CharacterStats>();
     public List<CharacterStats> activeEnemyCharacters = new List<CharacterStats>();
+    private int[] initialEnemyTypeCounts;
 
     private float centerOffset = 2f;
     private float characterSpacing = 2f;
@@ -44,6 +45,7 @@ public class CombatManager : MonoBehaviour
         InstantiateEnemyTeam(enemyCharacters);
         int[] playerTypeCounts = DetermineTypeBonuses(activePlayerCharacters);
         int[] enemyTypeCounts = DetermineTypeBonuses(activeEnemyCharacters);
+        initialEnemyTypeCounts = enemyTypeCounts;
         ApplyTeamTypeEffects(activePlayerCharacters, playerTypeCounts);
         ApplyTeamTypeEffects(activeEnemyCharacters, enemyTypeCounts);
         
@@ -90,27 +92,40 @@ public class CombatManager : MonoBehaviour
 
     public void AddWaveCharacters(int wave)
     {
+        CharacterData character;
         switch (wave)
         {
-            case 1:
-                enemyCharacters.AddRange(enemyWave1Characters);
+            case 1: 
+                character = enemyWave1Character; 
                 break;
-            case 2:
-                enemyCharacters.AddRange(enemyWave2Characters);
+            case 2: 
+                character = enemyWave2Character;
                 break;
-            case 3:
-                enemyCharacters.AddRange(enemyWave3Characters);
+            case 3: 
+                character = enemyWave3Character;
                 break;
-            case 4:
-                enemyCharacters.AddRange(enemyWave4Characters);
+            case 4: 
+                character = enemyWave4Character;
                 break;
-            case 5:
-                enemyCharacters.AddRange(enemyWave5Characters);
+            case 5: 
+                character = enemyWave5Character;
                 break;
             default:
                 Debug.Log("wave count greater than available characters to add");
-                break;
+                return;
         }
+
+        if (character != null) enemyCharacters.Add(character);
+        else Debug.LogWarning($"No enemy configured for wave {wave}.", this);
+    }
+
+    public void SetWaveCharacters(CharacterData wave1, CharacterData wave2, CharacterData wave3, CharacterData wave4, CharacterData wave5)
+    {
+        enemyWave1Character = wave1;
+        enemyWave2Character = wave2;
+        enemyWave3Character = wave3;
+        enemyWave4Character = wave4;
+        enemyWave5Character = wave5;
     }
 
     private static void ClearCharacters(List<CharacterStats> characters)
@@ -162,7 +177,7 @@ public class CombatManager : MonoBehaviour
             if (monster == null) continue;
             if (monster.prefab == null)
             {
-                Debug.LogError($"Character data {monster.name} has no combat prefab assigned.", monster);
+                print("prefab not assigned");
                 continue;
             }
 
@@ -171,6 +186,28 @@ public class CombatManager : MonoBehaviour
             character.Initialize(monster);
             activeEnemyCharacters.Add(character);
         }
+    }
+
+    // used by the boss
+    public void SummonEnemyAtFront(CharacterData monster)
+    {
+        if (monster == null || monster.prefab == null)
+        {
+            print("failed to spawn monster in front");
+            return;
+        }
+
+        // create new summon
+        CharacterStats summonedCharacter = Instantiate(monster.prefab, transform.position, Quaternion.identity);
+        summonedCharacter.Initialize(monster);
+        activeEnemyCharacters.Insert(0, summonedCharacter);
+        
+        // apply team buffs
+        if (initialEnemyTypeCounts != null)
+        {
+            summonedCharacter.ApplyTeamTypeEffects(initialEnemyTypeCounts);
+        }
+        RepositionTeam(activeEnemyCharacters, 1f); // adjust positioning for the new character
     }
 
     public void StartCombatSequence()
@@ -241,7 +278,7 @@ public class CombatManager : MonoBehaviour
         Vector3 attackPosition = startPosition + Vector3.right * (isPlayer ? AttackDistance : -AttackDistance);
 
         DOTween.Sequence().Append(attackerTransform.DOMove(attackPosition, AttackMoveDuration).SetEase(Ease.OutQuad))
-            .Append(attackerTransform.DOMove(startPosition, AttackMoveDuration).SetEase(Ease.InQuad)).SetLink(attacker.gameObject);
+            .Append(attackerTransform.DOMove(startPosition, AttackMoveDuration).SetEase(Ease.InQuad)).SetTarget(attackerTransform).SetLink(attacker.gameObject);
     }
 
     private void CheckForDeath()
@@ -293,7 +330,8 @@ public class CombatManager : MonoBehaviour
         for (int i = 0; i < characters.Count; i++)
         {
             if (characters[i] == null) continue;
-
+            
+            characters[i].transform.DOKill(true);// stops all movement so that DOTween doesn't override spawning reposition
             characters[i].transform.position = transform.position + Vector3.right * side * (centerOffset + i * characterSpacing);
         }
     }

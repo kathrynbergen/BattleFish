@@ -41,6 +41,13 @@ public class GameManager : MonoBehaviour
         combatCanvas.enabled = false;
         
         if (combatResultCanvas != null) combatResultCanvas.enabled = false;
+        if (LevelEnemies.Instance != null && ShopInventory.Instance != null)
+        {
+            int level = ShopInventory.Instance.CurrentLevel;
+            combatManager.SetWaveCharacters(LevelEnemies.Instance.GetWaveCharacter(level, 1), LevelEnemies.Instance.GetWaveCharacter(level, 2),
+                LevelEnemies.Instance.GetWaveCharacter(level, 3), LevelEnemies.Instance.GetWaveCharacter(level, 4), LevelEnemies.Instance.GetWaveCharacter(level, 5));
+        }
+        else Debug.LogError("Could not load wave enemies: LevelEnemies or ShopInventory is missing.");
         combatManager.AddWaveCharacters(currentWave);
     }
 

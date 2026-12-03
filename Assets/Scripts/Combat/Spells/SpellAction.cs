@@ -6,8 +6,9 @@ using UnityEngine;
 public abstract class SpellAction : MonoBehaviour
 {
     public AbilityData data;
+    
     [SerializeField] protected CombatManager combatManager;
-
+    
     private GameObject visualRoot;
     private List<Animator> visualAnimators = new List<Animator>();
     private Coroutine visualCoroutine;

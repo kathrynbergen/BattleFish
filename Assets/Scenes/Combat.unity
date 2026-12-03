@@ -761,7 +761,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 39, y: -335}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 130, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &133386778
 MonoBehaviour:
@@ -901,16 +901,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatManager
   combatCanvas: {fileID: 154251256}
-  enemyWave1Characters:
-  - {fileID: 11400000, guid: e36455ad74d094e03adb0f9f75ab7d05, type: 2}
-  enemyWave2Characters:
-  - {fileID: 11400000, guid: 0c48ccfa79f104373871dc60a80c373d, type: 2}
-  enemyWave3Characters:
-  - {fileID: 11400000, guid: 0b6071637c02a45168b7eaa16e668e20, type: 2}
-  enemyWave4Characters:
-  - {fileID: 11400000, guid: 0c48ccfa79f104373871dc60a80c373d, type: 2}
-  enemyWave5Characters:
-  - {fileID: 11400000, guid: 0b6071637c02a45168b7eaa16e668e20, type: 2}
   activeEnemyCharacters: []
 --- !u!4 &133877716
 Transform:
@@ -1644,8 +1634,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -84, y: -335}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -108.5, y: -335}
+  m_SizeDelta: {x: 130, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &302230568
 MonoBehaviour:
@@ -9269,8 +9259,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 165, y: -335}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 186.7, y: -335}
+  m_SizeDelta: {x: 130, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2140434214
 MonoBehaviour:

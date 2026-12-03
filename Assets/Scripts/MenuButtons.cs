@@ -16,4 +16,10 @@ public class MenuButtons : MonoBehaviour
         ShopInventory.SetSelectedLevel(2);
         SceneManager.LoadScene("Combat"); // fixme-make unique for level 2 enemy lineup
     }
+    public void OnLevelThreeClicked()
+    {
+        print("start level three");
+        ShopInventory.SetSelectedLevel(3);
+        SceneManager.LoadScene("Combat"); // fixme-make unique for level 3 enemy lineup
+    }
 }
