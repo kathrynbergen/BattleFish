@@ -24,9 +24,15 @@ public class LightningSpell : SpellAction
     // -50% of first enemy’s max HP (except for boss)
     protected override void ActivateSpellEffect()
     {
+        PlaySpellVisual();
         CharacterStats target = combatManager.activeEnemyCharacters[0];
         int damage = (int)(target.MaxHealth * 0.5f); // dmg is 50% enemy max health
         target.TakeDamage(damage);
         print("Lightning hit " + target.characterName + " for " + damage + " damage");
+    }
+
+    protected override void PlaySpellVisual()
+    {
+        PlaySpellVisualOnce(); // lightning plays once, then disappears
     }
 }

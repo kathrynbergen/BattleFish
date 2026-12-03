@@ -19,6 +19,7 @@ public class MeteorSpell : SpellAction
     // -5 dmg to first 3 enemies in the lineup
     protected override void ActivateSpellEffect()
     {
+        PlaySpellVisual();
         List<CharacterStats> targets = new List<CharacterStats>();
         // adds first 3 enemies in lineup (if < 3 enemies, adds as many as possible)
         for (int i = 0; i < combatManager.activeEnemyCharacters.Count && i < 3; i++)
@@ -31,5 +32,10 @@ public class MeteorSpell : SpellAction
             target.TakeDamage(5);
             print("Meteor struck " + target.characterName + " for 5 damage");
         }
+    }
+
+    protected override void PlaySpellVisual()
+    {
+        PlaySpellVisualForDuration(0.5f); // meteor is displayed for 0.5 seconds
     }
 }
