@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CombatResultUI combatResultUI;
     [SerializeField] private ShopManager shopManager;
     [SerializeField] private TeamBuilderManager teamBuilderManager;
+    [SerializeField] private ShopRoundManager shopRoundManager;
 
     private int currentWave = 1;
     private bool lastCombatWon;
@@ -140,7 +141,14 @@ public class GameManager : MonoBehaviour
 
         currentWave++;
         combatManager.AddWaveCharacters(currentWave);
+
+        // refresh shop for the next round
+        if (shopRoundManager != null)
+        {
+            shopRoundManager.StartNewRound();
+        }
         
+        // return to shop
         teamBuilderCanvas.enabled = false;
         combatCanvas.enabled = false;
         

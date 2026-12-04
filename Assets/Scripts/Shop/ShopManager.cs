@@ -19,6 +19,10 @@ public class ShopManager : MonoBehaviour
     [Header("Purchase Sound")] 
     [SerializeField] private AudioSource purchaseAudioSource;
     [SerializeField] private AudioClip coinSound;
+    
+    [Header("Shop Slots")]
+    public ShopRoundManager shopRoundManager;
+    
 
     void Start()
     {
@@ -72,24 +76,61 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+   
     void PurchaseMonster()
     {
+        if (m_selectedMonster == null)
+            return;
+
+        if (shopRoundManager == null)
+        {
+            Debug.LogError("ShopRoundManager is not assigned!");
+            return;
+        }
+
+        // Check if the monster is available
+        if (!shopRoundManager.CanPurchase(m_selectedMonster))
+        {
+            messageText.text = "Monster is not available!";
+            return;
+        }
+
+        if (ShopInventory.Instance == null)
+            return;
+
+        // Check coins and purchase monster
         if (!ShopInventory.Instance.SpendCoins(m_selectedMonster.price))
         {
             messageText.text = "Not enough coins!";
             return;
         }
 
+        // Save the monster before clearing selection
+        CharacterData purchasedMonster = m_selectedMonster;
+
+        // Add monster to inventory
+        ShopInventory.Instance.AddMonster(purchasedMonster);
+
+        // Remove monster from its shop slot
+        shopRoundManager.OnMonsterPurchased(purchasedMonster);
+
+        // Clear selection
+        ClearShopSelection();
+
+        // Show purchase message
+        messageText.text = "Purchased " +
+                           purchasedMonster.characterName + "!";
+
+        UpdateCoins();
+
+        // Play coin purchase sound
         if (purchaseAudioSource != null && coinSound != null)
         {
             purchaseAudioSource.pitch = Random.Range(0.95f, 1.1f);
             purchaseAudioSource.PlayOneShot(coinSound);
         }
-        ShopInventory.Instance.AddMonster(m_selectedMonster);
-        messageText.text = "Purchased " + m_selectedMonster.characterName + "!";
-
-        UpdateCoins();
     }
+
 
     void PurchaseAbility()
     {
@@ -119,4 +160,43 @@ public class ShopManager : MonoBehaviour
             coinText.text = "Coins: " + ShopInventory.Instance.Coins;
         }
     }
+    
+    
+    public void ClearSelectedMonster()
+    {
+        m_selectedMonster = null;
+
+        // Keep an ability selection if one is active
+        if (m_selectedAbility != null)
+            return;
+
+        nameText.text = "";
+        descriptionText.text = "";
+        priceText.text = "";
+    }
+
+    public void ShowShopMessage(string message)
+    {
+        if (messageText != null)
+            messageText.text = message;
+    }
+    
+    public void ClearShopSelection()
+    {
+        m_selectedMonster = null;
+        m_selectedAbility = null;
+
+        if (nameText != null)
+            nameText.text = "";
+
+        if (descriptionText != null)
+            descriptionText.text = "";
+
+        if (priceText != null)
+            priceText.text = "";
+
+        if (messageText != null)
+            messageText.text = "";
+    }
+
 }
