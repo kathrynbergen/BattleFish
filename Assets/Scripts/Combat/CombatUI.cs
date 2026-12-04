@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using System.Collections;
 
 public class CombatUI : MonoBehaviour
 {
@@ -7,15 +8,22 @@ public class CombatUI : MonoBehaviour
     [SerializeField] private TMP_Text playerTypeEffectText;
     [SerializeField] private TMP_Text enemyTypeEffectText;
 
+    [SerializeField] private RectTransform GameStartTextRect;
+    [SerializeField] private Vector2 textStartPosition;
+    [SerializeField] private Vector2 textEndPosition;
+    private float startTextFlyInDuration = 0.4f;
+    private float startTextScreenDuration = 0.75f;
+    private float startTextFlyOutDuration = 0.175f;
+
     public void UpdateWaveUI(int currentWave)
     {
         if (currentWaveText == null)
         {
-            Debug.LogError("CombatUI is missing its Current Wave Text reference.", this);
+            print("currentWaveText is null");
             return;
         }
 
-        currentWaveText.text = $"Current wave: {currentWave}/5";
+        currentWaveText.text = "Current wave: "+currentWave+"/5";
     }
 
     public void UpdateTypeEffectUI(int[] playerTypeCounts, int[] enemyTypeCounts)
@@ -63,5 +71,31 @@ public class CombatUI : MonoBehaviour
         }
 
         target.text = text;
+    }
+
+    // starts off-screen, flies in, holds, then flies out
+    public IEnumerator StartGamePopup()
+    {
+        if (GameStartTextRect == null) yield break;
+        
+        GameStartTextRect.anchoredPosition = textStartPosition; // just in case
+        yield return MovePopup(textStartPosition, textEndPosition, startTextFlyInDuration); // fly in
+        yield return new WaitForSeconds(startTextScreenDuration); // hold on screen
+        yield return MovePopup(textEndPosition, textStartPosition, startTextFlyOutDuration); // fly out
+    }
+
+    private IEnumerator MovePopup(Vector2 from, Vector2 to, float flyDuration)
+    {
+        float elapsed = 0f;
+        while (elapsed < flyDuration)
+        {
+            elapsed += Time.deltaTime;
+            float progress = Mathf.Clamp01(elapsed / flyDuration); // progress % - time/total duration
+            float smoothProgress = Mathf.SmoothStep(0f, 1f, progress); //  makes smooth movement - s curve
+            GameStartTextRect.anchoredPosition = Vector2.Lerp(from, to, smoothProgress); // flies in at rate based on progress %
+            yield return null;
+        }
+
+        GameStartTextRect.anchoredPosition = to; // lock it in at the end of duration
     }
 }

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CombatManager : MonoBehaviour
 {
@@ -20,25 +21,34 @@ public class CombatManager : MonoBehaviour
     private int[] initialEnemyTypeCounts;
 
     private float centerOffset = 2f;
-    private float characterSpacing = 2f;
-    private const float RoundDuration = 1f;
-    private const float AttackDistance = 0.6f;
-    private const float AttackMoveDuration = 0.17f;
+    private float characterSpacing = 1.8f;
+    private float RoundDuration = 1f;
+    private float AttackDistance = 0.6f;
+    private float AttackMoveDuration = 0.17f;
 
     private Coroutine combatTurnTimer;
 
     private CombatUI combatUI = null;
+    private CombatButton combatButton;
 
     private void Awake()
     {
         if (combatCanvas != null)
         {
             combatUI = combatCanvas.GetComponentInChildren<CombatUI>(true);
+            combatButton = combatCanvas.GetComponentInChildren<CombatButton>(true);
         }
     }
 
     public void SetupCombat(int currentWave, List<CharacterData> playerLineup)
     {
+        if (combatButton != null)
+        {
+            // show button when combat starts
+            Button startButton = combatButton.GetComponentInChildren<UnityEngine.UI.Button>(true);
+            if (startButton != null) startButton.gameObject.SetActive(true);
+        }
+
         ClearCharacters(activePlayerCharacters);
         ClearCharacters(activeEnemyCharacters);
         InstantiatePlayerTeam(playerLineup);
@@ -214,6 +224,10 @@ public class CombatManager : MonoBehaviour
     {
         if (combatTurnTimer != null) return;
         if (ShopInventory.Instance != null) ShopInventory.Instance.SetCombatInProgress(true);
+        
+        // fly-in popup
+        StartCoroutine(combatUI.StartGamePopup());
+        // start actual combat
         combatTurnTimer = StartCoroutine(CombatCycleTimer());
     }
 

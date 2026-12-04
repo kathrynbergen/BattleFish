@@ -44,34 +44,6 @@ public class CharacterAction : MonoBehaviour
         }
 
         return myStats.Damage;
-        //return (int)(myStats.Damage*CalculateTypeAdvantageMult(target));
     }
-    /*
-     // outdated method - was used for proof of concept for type advantages - keeping for now in case we want to use it
-    protected float CalculateTypeAdvantageMult(CharacterStats target)
-    {
-        int count = Enum.GetNames(typeof(Type)).Length;
-        
-        if (myStats.Type == target.Type)
-        {
-            print("same type");
-            return 1f; // same type, no mult
-        }
-        
-        if ((int)myStats.Type == ((int)target.Type + 1) % count)
-        {
-            print("advantage");
-            return 1.5f; // advantage, extra damage
-        }
-        
-        if ((int)myStats.Type == ((int)target.Type - 1) % count)
-        {
-            print("disadvantage");
-            return 0.5f; // disadvantage, less damage
-        }
-
-        return 1; // no effect
-    }
-    */
 
 }
