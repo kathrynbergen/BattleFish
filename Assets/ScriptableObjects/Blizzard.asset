@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Blizzard
   abilitySprite: {fileID: 21300000, guid: 160c168784563468abc9d6e8a4113976, type: 3}
-  price: 500
+  price: 400
   description: Freezing blast! First enemy loses their next turn.

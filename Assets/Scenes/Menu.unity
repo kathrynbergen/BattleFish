@@ -468,7 +468,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0316882194b28334c871f91a117d35d6, type: 2}
   level3Waves:
   - {fileID: 11400000, guid: e36455ad74d094e03adb0f9f75ab7d05, type: 2}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: e36455ad74d094e03adb0f9f75ab7d05, type: 2}
   - {fileID: 11400000, guid: 0316882194b28334c871f91a117d35d6, type: 2}
   - {fileID: 11400000, guid: e36455ad74d094e03adb0f9f75ab7d05, type: 2}
   - {fileID: 11400000, guid: 17e7fe1e4ba52b549821744160b413a1, type: 2}

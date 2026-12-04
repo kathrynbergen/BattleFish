@@ -36,7 +36,12 @@ public class DamageTakenDisplay : MonoBehaviour
 
     public void ShowDamage(int amount)
     {
-        string damageText = "-" + amount;
+        ShowDamageTakenText("-" + amount);
+    }
+
+    // displays -X (where X=damage taken) or dodged if attack was dodged
+    public void ShowDamageTakenText(string damageText)
+    {
         if (damageAnimation != null)
         {
             StopCoroutine(damageAnimation);

@@ -52,7 +52,7 @@ public class CharacterStats : MonoBehaviour
         // if there are flying characters on the team, chance to dodge is n*10%
         if ((flyingCount > 0) && (Random.value < (flyingCount * 0.1f)))
         {
-            print("dodged!");
+            if (damageTakenDisplay != null) damageTakenDisplay.ShowDamageTakenText("dodged!");
             return true;
         }
 
