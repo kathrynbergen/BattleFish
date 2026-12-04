@@ -19,6 +19,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CombatResultUI combatResultUI;
     [SerializeField] private ShopManager shopManager;
     [SerializeField] private TeamBuilderManager teamBuilderManager;
+    [SerializeField] private ShopRoundManager shopRoundManager;
+    
+    [Header("Music")]
+    [SerializeField] private MusicManager musicManager;
 
     private int currentWave = 1;
     private bool lastCombatWon;
@@ -50,6 +54,11 @@ public class GameManager : MonoBehaviour
         }
         else Debug.LogError("Could not load wave enemies: LevelEnemies or ShopInventory is missing.");
         combatManager.AddWaveCharacters(currentWave);
+        
+        if (musicManager != null)
+        {
+            musicManager.PlayShopMusic();
+        }
     }
 
     // Shop's next button -> goes to teambuilderCanvas
@@ -59,6 +68,10 @@ public class GameManager : MonoBehaviour
         shopCanvas.enabled = false;
         teamBuilderCanvas.enabled = true;
 
+        if (musicManager != null)
+        {
+            musicManager.PlayShopMusic();
+        }
         if (teamBuilderManager != null)
         {
             Debug.Log("loading monster inventory");
@@ -73,6 +86,11 @@ public class GameManager : MonoBehaviour
     // teambuilderCanvas's back button
     public void BackToShop()
     {
+        if (musicManager != null)
+        {
+            musicManager.PlayShopMusic();
+        }
+        
         teamBuilderCanvas.enabled = false;
         shopCanvas.enabled = true;
     }
@@ -97,6 +115,11 @@ public class GameManager : MonoBehaviour
             {
                 Debug.Log("You need at least one monster to start battle!");
                 return;
+            }
+            
+            if (musicManager != null)
+            {
+                musicManager.PlayCombatMusic();
             }
         }
 
@@ -151,12 +174,24 @@ public class GameManager : MonoBehaviour
 
         currentWave++;
         combatManager.AddWaveCharacters(currentWave);
+
+        // refresh shop for the next round
+        if (shopRoundManager != null)
+        {
+            shopRoundManager.StartNewRound();
+        }
         
+        // return to shop
         teamBuilderCanvas.enabled = false;
         combatCanvas.enabled = false;
         
         if (shopCanvas != null) shopCanvas.enabled = true;
         if (shopManager != null) shopManager.UpdateCoins();
+        
+        if (musicManager != null)
+        {
+            musicManager.PlayShopMusic();
+        }
     }
 
     private void ResetGame()
